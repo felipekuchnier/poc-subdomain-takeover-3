@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Subdomain Takeover PoC - Authorized Security Test</title>
+<meta name="robots" content="noindex,nofollow">
+<style>body{font-family:system-ui,Arial,sans-serif;max-width:720px;margin:60px auto;padding:0 20px;line-height:1.5}code{background:#f0f0f0;padding:2px 5px;border-radius:4px}</style>
+</head>
+<body>
+<h1>Subdomain Takeover — Proof of Concept</h1>
+<p><strong>Authorized security assessment / EBANX Red Team.</strong></p>
+<p>This page is served from content controlled by the security team to demonstrate that the
+subdomain <code id="host"></code> had a dangling DNS record (CNAME to GitHub Pages) that
+allowed an external GitHub account to claim it.</p>
+<ul>
+<li>Vector: dangling CNAME &rarr; GitHub Pages (<code>&lt;account&gt;.github.io</code>)</li>
+<li>Impact: full control of content served on the subdomain (phishing, cookie theft for parent-domain cookies, bypass of SPF/trust, hosting malware under an ebanx.com name).</li>
+<li>Date: <span id="ts"></span></li>
+<li>Contact: security / red team EBANX.</li>
+</ul>
+<p>No malicious content is served. Remediation: remove or repoint the DNS record, or claim the
+custom domain in the legitimate EBANX GitHub org and enable domain verification.</p>
+<script>document.getElementById('host').textContent=location.host;document.getElementById('ts').textContent=new Date().toISOString();</script>
+</body>
+</html>
